@@ -1,51 +1,37 @@
-# ☁️ Air Quality Dashboard - Wanshouxigong Station
+# Air Quality Dashboard — Wanshouxigong Station
 
-Proyek ini adalah sebuah *dashboard* interaktif berbasis web yang dibangun menggunakan **Streamlit**. *Dashboard* ini bertujuan untuk melakukan analisis dan visualisasi data kualitas udara di stasiun Wanshouxigong sepanjang tahun **2015**. 
+Interactive exploratory analysis of air quality and weather observations, focusing on 2015.
 
-## ✨ Fitur Utama
+**Portfolio focus:** Data cleaning, time-series analysis, exploratory visualization and environmental analytics.
 
-Aplikasi ini menyediakan berbagai fitur interaktif untuk mengeksplorasi data:
-*   **Filter Rentang Waktu:** Pengguna dapat menyesuaikan rentang tanggal yang ingin dianalisis melalui *sidebar*.
-*   **Filter Kategori AQI (PM2.5):** Pengguna dapat memfilter data berdasarkan kategori kualitas udara (Sangat Baik hingga Sangat Berbahaya).
-*   **Metrik Utama:** Menampilkan ringkasan metrik secara instan (Rata-rata PM2.5, Curah Hujan Maksimal, dan Rata-rata NO2).
-*   **Visualisasi Tren Waktu:** 
-    *   Grafik garis untuk tren rata-rata PM2.5 bulanan.
-    *   Grafik garis untuk siklus harian rata-rata konsentrasi NO2 (dilengkapi sorotan pada jam-jam kritis).
-*   **Analisis Korelasi Cuaca:** 
-    *   Curah hujan vs Konsentrasi PM10.
-    *   Kecepatan angin vs Konsentrasi PM2.5.
-*   **Distribusi Kategori AQI:** Grafik batang yang menunjukkan distribusi jumlah jam untuk masing-masing kategori kualitas udara.
+## Features
 
-## 🛠️ Teknologi yang Digunakan
+- Date and PM2.5 AQI category filters.
+- Summary metrics for PM2.5, rainfall and NO2.
+- Monthly and hourly trends, weather correlations and category distributions.
 
-Proyek ini menggunakan bahasa pemrograman **Python** dengan beberapa *library* utama:
-*   [Streamlit](https://streamlit.io/): Untuk membangun antarmuka web interaktif.
-*   [Pandas](https://pandas.pydata.org/): Untuk manipulasi dan analisis data.
-*   [NumPy](https://numpy.org/): Untuk komputasi numerik.
-*   [Matplotlib](https://matplotlib.org/) & [Seaborn](https://seaborn.pydata.org/): Untuk pembuatan visualisasi grafik.
+## Stack
 
-## 🚀 Cara Menjalankan Proyek di Komputer Lokal
+Python, Streamlit, pandas, NumPy, Matplotlib and Seaborn.
 
-Jika kamu ingin menjalankan *dashboard* ini di komputermu sendiri, ikuti langkah-langkah berikut:
+## Run locally
 
-**1. Clone Repository**
-```bash
-git clone [https://github.com/username-kamu/nama-repository-kamu.git](https://github.com/username-kamu/nama-repository-kamu.git)
-cd nama-repository-kamu
+```sh
+git clone https://github.com/wauprianto/Dashboard_Air_Quality_Wanshouxigong.git
+cd Dashboard_Air_Quality_Wanshouxigong
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows: .venv\Scripts\activate
+python -m pip install -r requirements.txt
+streamlit run dashboard.py
+```
 
-**2. Virtual Environment**
-```bash
-python -m venv env
-source env/bin/activate  # Untuk Linux/Mac
-env\Scripts\activate     # Untuk Windows
+## Repository structure
 
-**3. Install Library**
-```bash
-pip install pandas numpy matplotlib seaborn streamlit
+- `dashboard.py` — Streamlit entrypoint.
+- `PRSA_Data_Wanshouxigong_20130301-20170228.csv` — source observations; keep next to the dashboard script.
+- `App.jsx` — separate React interface experiment; this README uses the working-directory Python entrypoint.
 
-**4. Siapkan Dataset**
-Pastikan file dataset ⁠PRSA_Data_Wanshouxigong_20130301-20170228.csv⁠ berada di dalam direktori yang sama dengan file aplikasi Python (misalnya ⁠app.py⁠).
+## Interpretation
 
-**5. Jalankan Streamlit**
-streamlit run app.py
-
+This is an exploratory educational dashboard, not a calibrated air-quality forecasting or official health advisory service. Check source data provenance, missing values, station coverage and AQI thresholds when interpreting charts. No automated test suite is currently present.
